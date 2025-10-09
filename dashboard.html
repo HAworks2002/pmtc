@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily shift reports • Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/fav.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/img/logo.svg" alt="Logo" />
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul class="menu">
+          <li class="menu-item">
+            <a class="menu-link" href="#"><i class="fa-solid fa-gauge"></i><span>Dashboard</span></a>
+          </li>
+          <li class="menu-item has-children open">
+            <button class="menu-link" type="button" aria-expanded="true">
+              <i class="fa-solid fa-file-lines"></i><span>Reports</span>
+              <i class="fa-solid fa-angle-down chevron" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu">
+              <li><a class="active" href="dashboard.html">Daily shift reports</a></li>
+              <li><a href="#">Missing assets</a></li>
+              <li><a href="#">Damaged assets</a></li>
+            </ul>
+          </li>
+          <li class="menu-item has-children">
+            <button class="menu-link" type="button" aria-expanded="false">
+              <i class="fa-solid fa-screwdriver-wrench"></i><span>Maintenance Suggestions</span>
+              <i class="fa-solid fa-angle-down chevron" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu">
+              <li><a href="#">Overview</a></li>
+              <li><a href="#">Create suggestion</a></li>
+            </ul>
+          </li>
+          <li class="menu-item"><a class="menu-link" href="#"><i class="fa-regular fa-bell"></i><span>Notification</span></a></li>
+          <li class="menu-item has-children">
+            <button class="menu-link" type="button">
+              <i class="fa-regular fa-id-card"></i><span>SAS Pass Issuing</span>
+              <i class="fa-solid fa-angle-down chevron" aria-hidden="true"></i>
+            </button>
+            <ul class="submenu">
+              <li><a href="#">Requests</a></li>
+              <li><a href="#">History</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-link" href="#"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a class="menu-link" href="#"><i class="fa-regular fa-circle-question"></i><span>Help Center</span></a>
+        <div class="toggle-row">
+          <div class="toggle-label"><i class="fa-solid fa-circle-half-stroke"></i><span>Dark mode</span></div>
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <a class="menu-link danger" href="#"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="search" placeholder="Search by ID" aria-label="Search by ID" />
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="user">
+            <img class="avatar" src="https://i.pravatar.cc/40?img=12" alt="User avatar" />
+            <div class="meta">
+              <div class="name">Thomas</div>
+              <div class="role">User</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Header -->
+      <section class="page-header">
+        <div>
+          <h1>Daily shift reports</h1>
+          <div class="date-heading" id="selectedDate">28-08-2025</div>
+        </div>
+        <div class="page-actions">
+          <button id="todayBtn" class="btn small">Today <i class="fa-solid fa-angle-down"></i></button>
+          <button id="exportBtn" class="btn small"><i class="fa-solid fa-download"></i> Export</button>
+          <button class="btn small icon-only" aria-label="More"><i class="fa-solid fa-ellipsis"></i></button>
+        </div>
+      </section>
+
+      <!-- Filter + Sort -->
+      <section class="controls-row">
+        <div class="controls">
+          <button id="filterBtn" class="pill"><i class="fa-solid fa-filter"></i> Filter</button>
+          <div id="filterPanel" class="dropdown-panel" hidden>
+            <form id="filterForm">
+              <div class="row g-2">
+                <div class="col-12"><label class="form-label">Date range</label></div>
+                <div class="col-6"><input class="form-control" type="date" id="startDate" /></div>
+                <div class="col-6"><input class="form-control" type="date" id="endDate" /></div>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="clearFilters" class="btn ghost">Clear</button>
+                <button type="submit" class="btn">Apply</button>
+              </div>
+            </form>
+          </div>
+
+          <button id="sortBtn" class="pill"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort</button>
+          <div id="sortPanel" class="dropdown-panel" hidden>
+            <fieldset>
+              <legend class="form-label">Sort by</legend>
+              <label class="radio"><input type="radio" name="sort" value="date_desc" checked /> Date (newest)</label>
+              <label class="radio"><input type="radio" name="sort" value="date_asc" /> Date (oldest)</label>
+              <label class="radio"><input type="radio" name="sort" value="leader_asc" /> Shift leader (A–Z)</label>
+              <label class="radio"><input type="radio" name="sort" value="leader_desc" /> Shift leader (Z–A)</label>
+              <label class="radio"><input type="radio" name="sort" value="id_asc" /> ID (0–9)</label>
+              <label class="radio"><input type="radio" name="sort" value="id_desc" /> ID (9–0)</label>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="table-card">
+        <div class="table-responsive">
+          <table id="reportsTable" class="table">
+            <thead>
+              <tr>
+                <th data-sort="date">Date</th>
+                <th data-sort="leader">Shift leader</th>
+                <th data-sort="id">ID</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
