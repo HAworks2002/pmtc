@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily shift reports</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/fav.svg" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/reports.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">DASAS</span><span class="brand-em">NESS</span>
+    </div>
+
+    <nav class="nav-sections">
+      <div class="section-title">MAIN</div>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-gauge"></i> <span>Dashboard</span></a></li>
+        <li class="has-children">
+          <a href="#"><i class="fa-solid fa-boxes-stacked"></i> <span>Asset Management</span> <i class="fa-solid fa-angle-down caret"></i></a>
+        </li>
+        <li class="has-children">
+          <a href="#"><i class="fa-solid fa-user-group"></i> <span>User/Staff Management</span> <i class="fa-solid fa-angle-down caret"></i></a>
+        </li>
+        <li class="has-children open">
+          <a class="active" href="#"><i class="fa-solid fa-file-lines"></i> <span>Reports</span> <i class="fa-solid fa-angle-down caret"></i></a>
+          <ul class="submenu">
+            <li><a class="active" href="#">Daily shift reports</a></li>
+            <li><a href="#">Missing assets</a></li>
+            <li><a href="#">Damaged assets</a></li>
+          </ul>
+        </li>
+        <li class="has-children">
+          <a href="#"><i class="fa-solid fa-screwdriver-wrench"></i> <span>Maintenance Suggestions</span> <i class="fa-solid fa-angle-down caret"></i></a>
+        </li>
+        <li class="has-children">
+          <a href="#"><i class="fa-regular fa-bell"></i> <span>Notification</span> <i class="fa-solid fa-angle-down caret"></i></a>
+        </li>
+        <li class="has-children">
+          <a href="#"><i class="fa-regular fa-id-badge"></i> <span>SAS Pass Issuing</span> <i class="fa-solid fa-angle-down caret"></i></a>
+        </li>
+      </ul>
+
+      <div class="section-title">SETTINGS</div>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+        <li><a href="#"><i class="fa-regular fa-circle-question"></i> <span>Help Center</span></a></li>
+        <li class="switch-row">
+          <div class="switch-label"><i class="fa-regular fa-moon"></i> <span>Dark mode</span></div>
+          <label class="switch">
+            <input id="darkToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="logout">
+        <a href="#" class="logout-link"><i class="fa-solid fa-power-off"></i> <span>Logout</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <button id="sidebarToggle" class="icon-btn d-lg-none" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="search" placeholder="Search by ID" />
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <div class="user">
+          <div class="avatar">T</div>
+          <div class="user-meta">
+            <div class="name">Thomas</div>
+            <div class="role">User</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-head">
+      <h1>Daily shift reports</h1>
+      <div id="selectedDateHeading" class="date-heading">—</div>
+    </section>
+
+    <section class="controls">
+      <div class="left-controls">
+        <div class="dropdown">
+          <button id="rangeBtn" class="btn small"><span class="label">Today</span> <i class="fa-solid fa-angle-down"></i></button>
+          <div id="rangeMenu" class="menu" role="menu" aria-hidden="true">
+            <button data-range="today">Today</button>
+            <button data-range="yesterday">Yesterday</button>
+            <button data-range="last7">Last 7 days</button>
+            <button data-range="thisMonth">This month</button>
+            <button data-range="all">All time</button>
+            <div class="divider"></div>
+            <div class="custom-range">
+              <input id="fromDate" type="date" />
+              <span>to</span>
+              <input id="toDate" type="date" />
+              <button id="applyCustom" class="btn xsmall">Apply</button>
+            </div>
+          </div>
+        </div>
+        <button id="exportBtn" class="btn small outline"><i class="fa-solid fa-download"></i> Export</button>
+      </div>
+      <div class="right-controls">
+        <button id="filterBtn" class="btn xsmall outline"><i class="fa-solid fa-filter"></i> Filter</button>
+        <button id="sortBtn" class="btn xsmall outline"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort</button>
+      </div>
+    </section>
+
+    <section id="filterPanel" class="filter-panel" hidden>
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label">Shift leader</label>
+          <select id="leaderSelect" class="form-select form-select-sm">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Notes contains</label>
+          <input id="notesInput" type="text" class="form-control form-control-sm" placeholder="e.g. systems" />
+        </div>
+        <div class="col-md-4 text-end">
+          <button id="clearFilters" class="btn xsmall ghost">Clear</button>
+          <button id="applyFilters" class="btn xsmall">Apply</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table class="grid" aria-label="Daily shift reports">
+        <thead>
+          <tr>
+            <th data-key="date" class="th-date">Date</th>
+            <th data-key="shiftLeader">Shift leader</th>
+            <th data-key="id">ID</th>
+            <th data-key="notes">Notes</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <nav class="pager" aria-label="Pagination">
+      <button id="prevPage" class="page-btn" aria-label="Previous page"><i class="fa-solid fa-angle-left"></i></button>
+      <div id="pageNumbers" class="pages"></div>
+      <button id="nextPage" class="page-btn" aria-label="Next page"><i class="fa-solid fa-angle-right"></i></button>
+    </nav>
+  </main>
+
+  <script src="js/reports.js"></script>
+</body>
+</html>
