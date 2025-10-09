@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Missing Assets Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">NEX</span><span class="brand-accent">AMAHAL</span>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">MAIN</div>
+        <a class="nav-item active" href="#">
+          <span class="icon">🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <details class="nav-group" open>
+          <summary>
+            <span class="icon">👥</span>
+            <span>Members Management</span>
+          </summary>
+          <div class="nav-children">
+            <a class="nav-item" href="#">Members</a>
+            <a class="nav-item" href="#">Teams</a>
+          </div>
+        </details>
+
+        <details class="nav-group" open>
+          <summary>
+            <span class="icon">📈</span>
+            <span>Reports</span>
+          </summary>
+          <div class="nav-children">
+            <a class="nav-item" href="#">Daily reports</a>
+            <a class="nav-item current" href="#">Missing assets</a>
+            <a class="nav-item" href="#">Damaged assets</a>
+          </div>
+        </details>
+
+        <details class="nav-group">
+          <summary>
+            <span class="icon">📜</span>
+            <span>Certificate</span>
+          </summary>
+        </details>
+
+        <details class="nav-group">
+          <summary>
+            <span class="icon">⚙️</span>
+            <span>User Management</span>
+          </summary>
+        </details>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span class="search-icon">🔍</span>
+          <input id="globalSearch" type="text" placeholder="Search invoice" />
+        </div>
+        <div class="actions">
+          <button class="icon-btn" aria-label="Notifications">🔔</button>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">T</div>
+            <div class="who">
+              <div class="name">Thomas</div>
+              <div class="role">User</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-title">
+        <h1>Track and manage missing assets across the organization</h1>
+      </section>
+
+      <section class="stats" aria-live="polite">
+        <div class="stat">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-body">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Missing Assets</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">💲</div>
+          <div class="stat-body">
+            <div class="stat-value" id="statValue">$0</div>
+            <div class="stat-label">Total Estimated Value</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🟠</div>
+          <div class="stat-body">
+            <div class="stat-value" id="statCritical">0</div>
+            <div class="stat-label">Critical Priority</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🟡</div>
+          <div class="stat-body">
+            <div class="stat-value" id="statHigh">0</div>
+            <div class="stat-label">High Priority</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="filters-row">
+          <div class="search within">
+            <span class="search-icon">🔎</span>
+            <input id="assetSearch" type="text" placeholder="Search assets by name, tag, or assigned person..." />
+          </div>
+          <div class="chips">
+            <label class="chip">
+              <span>All Categories</span>
+              <select id="filterCategory" aria-label="Category">
+                <option value="">All Categories</option>
+                <option>Electronics</option>
+                <option>Furniture</option>
+                <option>Vehicle</option>
+              </select>
+            </label>
+            <label class="chip">
+              <span>All Locations</span>
+              <select id="filterLocation" aria-label="Location">
+                <option value="">All Locations</option>
+                <option>IT Department</option>
+                <option>Head Office</option>
+                <option>Warehouse</option>
+              </select>
+            </label>
+            <label class="chip">
+              <span>All Priorities</span>
+              <select id="filterPriority" aria-label="Priority">
+                <option value="">All Priorities</option>
+                <option>Critical</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              </select>
+            </label>
+            <label class="chip">
+              <span>All Statuses</span>
+              <select id="filterStatus" aria-label="Status">
+                <option value="">All Statuses</option>
+                <option>Missing</option>
+                <option>Recovered</option>
+              </select>
+            </label>
+            <label class="chip">
+              <span>All Time Periods</span>
+              <select id="filterPeriod" aria-label="Time Period">
+                <option value="all">All Time Periods</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </label>
+            <button id="clearFilters" class="btn ghost">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <div class="table-header">
+          <h2 id="listTitle">Missing Assets (0)</h2>
+          <div class="sorts">
+            <button class="btn sort" data-sort="days">Sort by Days Missing</button>
+            <button class="btn sort" data-sort="priority">Sort by Priority</button>
+            <button class="btn sort" data-sort="value">Sort by Value</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="table" id="assetsTable">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Location</th>
+                <th>Assigned To</th>
+                <th>Last Seen</th>
+                <th>Days Missing</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="assetsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">© <span id="year"></span> Assets Console</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
